@@ -28,6 +28,14 @@ export function Scene() {
     return () => window.removeEventListener("film:still", draw);
   }, [invalidate]);
 
+  // The set watch must still tell the right time when nothing else moves.
+  const ticking = useExperience((s) => s.reducedMotion && s.chapter === "reveal");
+  useEffect(() => {
+    if (!ticking) return;
+    const id = setInterval(() => invalidate(), 1000);
+    return () => clearInterval(id);
+  }, [ticking, invalidate]);
+
   // Shaders compile during the first frames; keep the loader up until they are done.
   const frames = useRef(0);
   useFrame(() => {

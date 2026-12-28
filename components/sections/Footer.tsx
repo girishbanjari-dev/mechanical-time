@@ -1,4 +1,5 @@
-import { WATCH_NAME } from "@/lib/brand";
+import { GitHubIcon } from "@/components/ui/GitHubIcon";
+import { REPO_URL, WATCH_NAME } from "@/lib/brand";
 import { POWER_RESERVE_HOURS } from "@/lib/mechanics/spring";
 
 const SPECS = [
@@ -21,6 +22,16 @@ export function Footer() {
           </p>
           <a href="#hero" className="mt-6 inline-block text-champagne underline decoration-bronze underline-offset-4 hover:decoration-champagne">
             Take it apart again
+          </a>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 flex w-fit items-center gap-3 text-silver transition-colors hover:text-champagne"
+          >
+            <GitHubIcon className="h-6 w-6 shrink-0" />
+            <span>girishbanjari-dev/mechanical-time</span>
+            <span className="sr-only">on GitHub, opens in a new tab</span>
           </a>
         </div>
         <dl className="divide-y divide-bronze/30 border-y border-bronze/30">

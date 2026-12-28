@@ -24,7 +24,7 @@ const METALS: Partial<Record<MaterialName, MetalSpec>> = {
   BluedSteel: { color: "#2746a8", roughness: 0.12, finish: "polish" },
   Brass: { color: "#dba75c", roughness: 0.2, finish: "circular", grain: 0.75 },
   Gold: { color: "#efc07c", roughness: 0.15, finish: "circular", grain: 0.6 },
-  HandGold: { color: "#f3cd98", roughness: 0.1, finish: "polish", strength: 0.5 },
+  HandGold: { color: "#f6d6a6", roughness: 0.2, finish: "polish", strength: 0.5 },
   Spring: { color: "#b9bcc4", roughness: 0.2, finish: "polish", strength: 0 },
   HairSpring: { color: "#6f86c9", roughness: 0.18, finish: "polish", strength: 0 },
 };
@@ -38,6 +38,12 @@ export function createMaterials(): Record<MaterialName, THREE.Material> {
       m.strength ?? 1,
     );
   }
+
+  // Hands can point anywhere now that they show the real time, so they keep a
+  // little light of their own and never vanish into a dark reflection.
+  const hands = out.HandGold as THREE.MeshPhysicalMaterial;
+  hands.emissive.set("#ffd9a0");
+  hands.emissiveIntensity = 0.42;
 
   out.Ruby = new THREE.MeshPhysicalMaterial({
     color: "#9c0a2b", metalness: 0, roughness: 0.04, ior: 1.76, clearcoat: 1, clearcoatRoughness: 0.02,

@@ -43,8 +43,8 @@ export const rig = {
     crownTurns: 0,
     crownPull: 0,
     rotor: 0,
-    /** Hand position when set, in minutes after 12 o'clock. */
-    setMinutes: 0,
+    /** 0 = hands just fitted, 1 = set to the visitor's local time. */
+    set: 0,
   },
 
   light: { sun: 1, key: 1, fill: 0.5, rim: 1, env: 0.6, envTurn: 0, shafts: 0.7 },
@@ -57,4 +57,4 @@ export const rig = {
 };
 
 /** Values the render loop publishes for the interface. */
-export const live = { reserveHours: 0, seconds: 0, beats: 0, idle: 0 };
+export const live = { reserveHours: 0, shownSeconds: 0, beats: 0, idle: 0 };

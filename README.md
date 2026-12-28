@@ -39,6 +39,8 @@ scripts/model/             Builds the watch model from the same tooth counts
 
 **Scrolling.** `useScrollFilm.ts` has ScrollTrigger scrub the timeline. A scroll position always gives the same frame, in either direction. Only the running movement, the dust and the slow drift continue between scrolls.
 
+**Real time.** Once the hands are set, the watch shows the visitor's local time, read from their device (`lib/mechanics/wallClock.ts`). The movement still turns the hands; only where they are mounted changes.
+
 **Mechanics.** `solveMovement()` takes a time, crown turns and rotor swing, and returns every angle. The balance releases the lever, the lever releases the escape wheel, and everything else follows from tooth counts. The power reserve dial reads the simulated spring.
 
 ## Change things
@@ -46,7 +48,7 @@ scripts/model/             Builds the watch model from the same tooth counts
 - **Move or retime a scene:** edit `lib/timeline.ts`. `cam`, `watch`, `fit`, `clear`, `light` and `run` take a start time and a duration in viewports.
 - **Make a section longer:** change `length` in `lib/chapters.ts`. Later scenes shift by themselves; the scenes inside that section do not stretch.
 - **Change copy:** `components/sections/`. `at` on each `Beat` is on the same scale as the timeline.
-- **Rename the watch:** `lib/brand.ts`. It updates the dial and the footer.
+- **Rename the watch:** `lib/brand.ts`. It updates the dial and the footer. The GitHub link is there too.
 - **Use another watch:** see `docs/MODEL_WORKFLOW.md`.
 
 ## Quality levels

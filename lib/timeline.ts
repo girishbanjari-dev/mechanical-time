@@ -14,11 +14,6 @@ const TRAIN_LAPSE = 480;
 const SLOW_BEATS = 1.9;
 const TIME_RUN = SPRING_LAPSE + TRAIN_LAPSE + SLOW_BEATS + 5;
 
-/** Setting that makes the hands read a given time once the film has run. */
-const showing = (hours: number, minutes: number) => 720 + hours * 60 + minutes - TIME_RUN / 60;
-const SET_FROM = showing(8, 0);
-const SET_TO = showing(10, 8.6);
-
 /**
  * The whole film as one paused GSAP timeline. One second of timeline is one
  * viewport of scrolling; ScrollTrigger scrubs it. Nothing here runs on its own
@@ -48,7 +43,7 @@ export function createTimeline() {
   Object.assign(rig.watch, { yaw: 0.72, pitch: 0.16, roll: 0.05, y: 0.35, drift: 1 });
   Object.assign(rig.light, { sun: 0.75, key: 0.75, fill: 0.35, rim: 1.1, env: 0.75, envTurn: -0.5, shafts: 0.9 });
   Object.assign(rig.hall, { reveal: 0, iris: 0.42, turn: 0 });
-  Object.assign(rig.movement, { time: 0, rate: 0, free: 1, amplitude: 0, crownTurns: 0, crownPull: 0, rotor: 0, setMinutes: SET_FROM });
+  Object.assign(rig.movement, { time: 0, rate: 0, free: 1, amplitude: 0, crownTurns: 0, crownPull: 0, rotor: 0, set: 0 });
   for (const p of Object.values(rig.parts)) Object.assign(p, { fit: 0, clear: 0 });
 
   /* ---- 1. Suspended ------------------------------------------------ */
@@ -144,9 +139,9 @@ export function createTimeline() {
   fit(t + 1.6, 0.5, "HourHand");
   fit(t + 1.78, 0.5, "MinuteHand");
   fit(t + 1.95, 0.5, "SecondHand");
-  // Set the time with the crown pulled out, then push it home.
+  // Set the visitor's own local time with the crown pulled out, then push it home.
   run(t + 1.7, 0.25, { crownPull: 1, ease: "power2.out" });
-  run(t + 2.3, 0.95, { setMinutes: SET_TO, ease: "sine.inOut" });
+  run(t + 2.3, 0.95, { set: 1, ease: "sine.inOut" });
   run(t + 3.3, 0.18, { crownPull: 0, ease: "power2.in" });
   fit(t + 2.5, 0.65, "Crystal");
   fit(t + 1.5, 1.1, "StrapUpper", "StrapLower");

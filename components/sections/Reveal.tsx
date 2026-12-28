@@ -15,7 +15,7 @@ export function Reveal() {
       </Beat>
       <Beat at={2.25}>
         <h2>Pull the crown, set the time</h2>
-        <p>The hands go on, the sapphire closes over them, and the last push of the crown lets the seconds run.</p>
+        <p>The hands go on, and the crown turns them to the real time where you are. Check it against your own clock.</p>
       </Beat>
       <div className="absolute inset-x-0 bottom-0 h-[100svh]">
         <div

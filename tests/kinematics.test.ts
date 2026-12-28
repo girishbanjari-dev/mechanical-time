@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ESCAPE_LINE, MODULE, POS, TEETH, pitchRadius, LEVER_HALF_ANGLE } from "../lib/mechanics/layout";
 import { escapement, solveMovement } from "../lib/mechanics/kinematics";
+import { UNSET_BY, startSecondsFor } from "../lib/mechanics/wallClock";
 import { DEVELOPMENT_TURNS, POWER_RESERVE_HOURS } from "../lib/mechanics/spring";
 
 const TAU = Math.PI * 2;
@@ -98,4 +99,20 @@ test("winding adds reserve; running spends it", () => {
   assert.ok(solveMovement({ time: 0, storedTurns: 2, rotorTravel: 60 }).reserveHours > base.reserveHours);
   near(base.reserveHours - solveMovement({ time: 3600, storedTurns: 2 }).reserveHours, 1, 1e-3);
   assert.ok(DEVELOPMENT_TURNS > 6 && Math.round(POWER_RESERVE_HOURS) === 47);
+});
+
+test("once set, the hands show the real local time, however long the movement has run", () => {
+  for (const [h, m, sec] of [[0, 0, 0], [10, 8, 36], [12, 0, 0], [23, 59, 59]])
+    for (const time of [0.5 / 6, 25686 + 0.5 / 6, 90000 + 0.5 / 6]) {
+      const now = new Date(2026, 11, 28, h, m, sec);
+      const s = solveMovement({ time, startSeconds: startSecondsFor(1, time, now) });
+      const face = (angle: number, lap: number) => (((-angle / TAU) % 1) + 1) % 1 * lap;
+      // The hands move in ticks, so allow one beat either way.
+      const off = (a: number, b: number, lap: number) => Math.min(Math.abs(a - b), lap - Math.abs(a - b));
+      assert.ok(off(face(s.secondHand, 60), sec, 60) < 0.2);
+      assert.ok(off(face(s.minuteHand, 60), m + sec / 60, 60) < 0.01);
+      assert.ok(off(face(s.hourHand, 12), (h % 12) + m / 60 + sec / 3600, 12) < 0.001);
+    }
+  const now = new Date();
+  near(startSecondsFor(1, 5, now) - startSecondsFor(0, 5, now), UNSET_BY);
 });

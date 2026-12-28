@@ -9,6 +9,7 @@ import { createMaterials, type MaterialName } from "@/lib/materials/library";
 import { solveMovement, type MovementState } from "@/lib/mechanics/kinematics";
 import { POS, Z } from "@/lib/mechanics/layout";
 import { rotorAt } from "@/lib/mechanics/rotor";
+import { startSecondsFor } from "@/lib/mechanics/wallClock";
 import { live, rig } from "@/lib/rig";
 import { useExperience } from "@/lib/store";
 import { PART_NAMES, partConfig, type PartName } from "./parts";
@@ -96,17 +97,19 @@ export function Watch() {
     // Between scrolls the movement keeps running at the current rate.
     if (!reduced) live.idle += Math.min(delta, 0.1) * m.rate;
 
+    const time = m.time + live.idle;
     const s: MovementState = solveMovement({
-      time: m.time + live.idle,
+      time,
       free: m.free,
       amplitude: m.amplitude,
       crownTurns: m.crownTurns,
       ...rotorAt(m.rotor),
       storedTurns: STORED_TURNS,
-      startSeconds: m.setMinutes * 60,
+      startSeconds: startSecondsFor(m.set, time),
     });
     live.reserveHours = s.reserveHours;
     live.beats = s.beats;
+    live.shownSeconds = (-s.hourHand / (Math.PI * 2)) * 43200;
     model.springs.wound.value = s.wound;
     model.springs.twist.value = s.balance;
 

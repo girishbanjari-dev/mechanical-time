@@ -8,7 +8,7 @@ export function dialPrint(size = 2048) {
   c.width = c.height = size;
   const g = c.getContext("2d")!;
   const mm = size / 40;
-  g.fillStyle = "#57493b";
+  g.fillStyle = "#33291f";
   g.fillRect(0, 0, size, size);
   g.translate(size / 2, size / 2);
   g.scale(mm, -mm);
